@@ -33,7 +33,17 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+    public function peticiones(){
+        return $this->hasMany(Peticione::class);
+    }
+    public function firmas(){
+        return $this->belongsToMany(Peticione::class);
+    }
 
+    public function peticionesFirmadas()
+    {
+        return $this->belongsToMany(Peticione::class, 'peticione_user', 'user_id', 'peticione_id');
+    }
     /**
      * Get the attributes that should be cast.
      *
